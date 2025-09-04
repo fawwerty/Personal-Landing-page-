@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NKSFA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main">
+        <div class="navbar">
+            <div class="icon">
+                <h2 class="logo">NKS-FA</h2>
+            </div>
+            <div class="menu">
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="service.html">SERVICE</a></li>
+                    <li><a href="design.html">DESIGN</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                </ul>
+            </div>
+
+            <div class="search">
+                <input class="srch" type="search" name="query" placeholder="Type To text">
+                <button class="btn" onclick="searchFunction()">Search</button>
+            </div>
+
+        </div>
+        <div class="content">
+            <h1><strong>Tech Tips and More</strong></h1><br/>
+            <h3>Description</h3>
+            <p>A detailed explanation to growing tech concepts and issues of tech including useful tips on tech.</p>
+            <button class="cn"><a href="register.html">JOIN US</a></button>
+            <div class="form">
+                <h2>Login Here</h2>
+                <form method="POST" action="index.php">
+                    <input type="email" name="email" placeholder="Enter Email Here" required>
+                    <input type="password" name="password" placeholder="Enter Password Here" required>
+                    <button class="btnn" type="submit" name="login">Login</button>
+                </form>
+
+                <p class="link">Don't have an account<br/>
+                <a href="register.html">Sign up here</a></p>
+                <p class="liw">Log in with</p>
+
+                <div class="icons">
+                    <a href="https://www.facebook.com/" target="_blank"><ion-icon name="logo-facebook"></ion-icon></a>
+                    <a href="https://www.instagram.com/" target="_blank"><ion-icon name="logo-instagram"></ion-icon></a>
+                    <a href="https://www.twitter.com/" target="_blank"><ion-icon name="logo-twitter"></ion-icon></a>
+                    <a href="https://www.google.com/" target="_blank"><ion-icon name="logo-google"></ion-icon></a>
+                    <a href="https://www.skype.com/" target="_blank"><ion-icon name="logo-skype"></ion-icon></a>
+                </div>
+            </div>
+            
+
+            </div>
+            
+            
+
+
+            
+                
+            </div>
+        </div>
+        </div>
+    </div>
+    <script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons.js"></script>
+
+    <script>
+        function searchFunction() {
+            const query = document.querySelector('.srch').value;
+            if (query.trim() !== '') {
+                alert('Search functionality would work with PHP backend. Searching for: ' + query);
+                // In a real implementation, this would redirect to search.php with the query
+                // window.location.href = 'search.php?query=' + encodeURIComponent(query);
+            } else {
+                alert('Please enter a search term');
+            }
+        }
+
+        // Add click event to search button
+        document.querySelector('.btn').addEventListener('click', searchFunction);
+
+        // Add enter key support for search
+        document.querySelector('.srch').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchFunction();
+            }
+        });
+
+        // Add some basic interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects to navigation links
+            const navLinks = document.querySelectorAll('.menu a');
+            navLinks.forEach(link => {
+                link.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                });
+                link.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+
+            // Add click effect to buttons
+            const buttons = document.querySelectorAll('.btnn, .cn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
